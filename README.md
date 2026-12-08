@@ -10,6 +10,8 @@ in Claude, ChatGPT, Copilot, etc.
 - [commits](commits/) — commits unstaged files, split into logical commits.
 - [competitor-swot](competitor-swot/) — researches competitors and produces an
   HTML report with features, pricing and SWOTs.
+- [finance-research](finance-research/) — builds DCF models, diagnoses
+  stock moves and forecasts sector impact from macro news.
 - [full-dev](full-dev/) — implements a change in a git worktree and takes it to
   a PR with passing CI.
 - [humanizer](humanizer/) — strips AI-isms from text and adds real voice.
