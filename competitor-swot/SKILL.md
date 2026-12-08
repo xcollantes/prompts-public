@@ -60,8 +60,9 @@ public DNS only.
 
 Pull these from the user's message before asking anything:
 
-- **Category**, for example "grant writing platforms".
-- **Target customer**, for example "US nonprofits".
+- **Category**, for example "project management tools".
+- **Target customer**, for example "companies of any size, from solo operators to
+  large enterprises".
 - **Core job to be done**, the task customers buy the product for.
 - **N**, the number of competitors. Default 5. A single URL means N=1.
 - **Our product**: a repo path, a URL, or a short description.
@@ -217,9 +218,9 @@ what it cannot do (tagged "stated" or "observed"), and sources.
 
 - **Picking competitors from listicles.** Most are written by one
   of the vendors. Rank by traffic, then filter by fit.
-- **Name collisions.** "Scout AI" or "Granted Health" funding
-  rounds attach to the wrong company in search results. Confirm the
-  domain on the source page.
+- **Name collisions.** Funding rounds of a same-named company,
+  large or small, attach to the wrong one in search results. Confirm
+  the domain on the source page.
 - **Trusting the homepage count.** A database of "tens of thousands"
   can be mostly off-target entries. Sample it.
 - **Placeholder numbers.** Stat counters in raw HTML are often
