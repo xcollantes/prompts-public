@@ -21,6 +21,8 @@ in Claude, ChatGPT, Copilot, etc.
 - [pricing-analysis](pricing-analysis/) — compares current pricing in a product
   category and recommends a pick for your usage.
 - [review](review/) — code reviews a PR.
+- [software-quality-practices](software-quality-practices/) — TDD,
+  pre-commit verification, code review and feasibility spikes.
 - [stock-driver-analysis](stock-driver-analysis/) — explains why a stock is
   moving from recent news, earnings and analyst actions.
 - [uxr](uxr/) — page-by-page UX recommendations grounded in usability research.
