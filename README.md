@@ -1,7 +1,7 @@
-# prompts-public
+# Xavier's Shared Prompts
 
-Claude skills and prompts I use and share. Each folder holds one skill with
-its `SKILL.md`.
+Prompts I use and share. Each folder holds one skill with its `SKILL.md`. For use 
+in Claude, ChatGPT, Copilot, etc.
 
 - [cinematographer](cinematographer/) — plans AI videos and writes
   shot-by-shot prompts for Kling, Veo, Runway and other video models.
