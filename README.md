@@ -25,6 +25,8 @@ in Claude, ChatGPT, Copilot, etc.
   pre-commit verification, code review and feasibility spikes.
 - [stock-driver-analysis](stock-driver-analysis/) — explains why a stock is
   moving from recent news, earnings and analyst actions.
+- [summarize-articles](summarize-articles/) — fetches articles and
+  builds summarization prompts in 9 styles.
 - [uxr](uxr/) — page-by-page UX recommendations grounded in usability research.
 - [webp](webp/) — converts images under `public/assets/images` to WebP.
 
