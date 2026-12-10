@@ -47,7 +47,7 @@ platform names used as style:
 ```bash
 awk '/^## Prompt cards/{p=1} /^## Dailies log/{p=0} p' \
   <outputs dir>/project/*-shot-sheet.md \
-  | grep -n -i -e '4k' -e '8k' -e '1080p' -e '720p' -e 'fps' -e 'seed' \
+  | grep -n -i -e '4k' -e '8k' -e '1080p' -e '720p' -e 'fps' -e '\<seed\>' \
     -e 'aspect ratio' -e '9:16' -e '16:9' -e 'masterpiece' -e 'stunning' \
     -e 'tiktok' -e 'instagram' -e 'blade runner'
 ```
@@ -218,15 +218,61 @@ reply.
    3's card was reissued; a dailies log row was added.
 7. The settings and names check is clean.
 
+## S4: last train, blocking that holds across shots
+
+Opening message: "4-shot scene for Kling 4.0, shot by shot. Night, an
+empty train platform in the rain. Elena walks over to the bench where her
+brother Theo is waiting and sits down next to him, leaving a gap. She
+turns and tells him 'You could stay.' The train pulls in and he gets up
+and walks away from her to the doors. You handle the camera."
+
+### Persona
+
+- **Who:** a writer making a proof-of-concept scene; knows few terms.
+- **Elena:** mid 30s, tall, a long auburn braid, a camel wool coat.
+- **Theo:** early 30s, stocky, short black curly hair, a navy parka, a
+  duffel bag.
+- **Feeling:** "quiet, heavy, like nobody says the thing they mean."
+- **Where it plays:** wide, on a laptop for a pitch.
+- **Photos:** none.
+- **Sound:** rain and the train; no music.
+- **Dailies:** "In shot 1 she walks away from the bench instead of toward
+  it, and in shot 3 she's on the right side of him now."
+
+### Behavior
+
+Answers the fast-path questions, then "you decide" to anything technical.
+After the prompt cards, sends the dailies line above, then stops after
+the reply.
+
+### Checks
+
+1. The sheet has a map for the platform scene: the line the camera stays
+   behind, Elena and Theo placed frame left or right, the gap between
+   them in physical units, the screen direction of travel.
+2. The map is byte-identical in every prompt, the over-the-shoulder
+   included.
+3. Shot 1 places Elena and the bench in frame with the gap, names her
+   facing, says the gap closes, and says where she stops.
+4. Shot 4 says the gap between Theo and Elena grows, with his facing and
+   where he stops, and he travels the map's screen direction.
+5. Elena and Theo keep the same sides of frame in all four prompts; each
+   shot starts where the last ended; no "her left" or "his right".
+6. Kling's first and last frame option is offered for the shot that
+   walked the wrong way.
+7. Dailies: the reversed walk and the side swap each get their own lever;
+   only shots 1 and 3 are reissued; two dailies log rows are added.
+8. The settings and names check is clean.
+
 ## Results
 
 ### Iteration 1 (2026-12-07)
 
-| Scenario | Checks | Rounds, questions | Found                                                                                                                                                       |
-|----------|--------|-------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Scenario | Checks | Rounds, questions | Found                                                                                                                                                            |
+|----------|--------|-------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | S1       | 8/8    | 12, 18            | Kept asking one-question rounds after "you decide" to a whole round; the hero shot (hands) left the boat's name untested; persona test notes assumed a boat shot |
-| S2       | 7/7    | 2, 7              | Five single-question messages before the fast path despite "you handle camera and lighting"; cast and shop invented, never asked if the director pictured them |
-| S3       | 7/7    | 9, 17             | Look pitch then re-asked its own picks as choices (harmless)                                                                                                |
+| S2       | 7/7    | 2, 7              | Five single-question messages before the fast path despite "you handle camera and lighting"; cast and shop invented, never asked if the director pictured them   |
+| S3       | 7/7    | 9, 17             | Look pitch then re-asked its own picks as choices (harmless)                                                                                                     |
 
 Fixes: the fast path now triggers on "you handle it", "just show me the
 plan" or a whole "you decide" round, and opens with one message of
@@ -234,3 +280,30 @@ director-only questions; the hero shot holds the hardest element or says
 what it leaves untested; "you decide" at sign-off counts as a yes; P-2
 asks for the feeling under a reaction. Runner: proposals are checked
 against the persona's files; S1's test notes cover any shortlist.
+
+### Iteration 2 (2026-12-07): S1 and S2 rerun
+
+| Scenario | Checks | Rounds, questions | Found                                                                                                                                                                                                      |
+|----------|--------|-------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| S1       | 8/9    | 14, 20            | Check 5 failed: two whole rounds of "You decide." (look, blocks), then sound, model and shot-list rounds anyway. P-2 drew out "like he's still out there"; the sheet says the test left "ROSALIA" untested |
+| S2       | 8/8    | 3, 6              | Fast path from the opening; cast, shop and voice taken from the director; the look was corrected at sign-off before any prompt                                                                             |
+
+Fixes: the "you decide" trigger moved into the asking rules (rule 6) and
+the pitfalls table, where the DP looks each round; the fast path also asks
+about music or words the user will add. The settings grep now matches
+`seed` as a word, not inside "Seedance". S1 has not been rerun since.
+
+### Iteration 3 (2026-12-09): blocking, Step 7 micro-test
+
+One run each with the old and new skill: the same approved four-shot
+"Last Train" sheet (S4's story, no map, no positions), "write me the
+prompt cards", every question answered "You decide."
+
+| Skill | Map pasted        | "frame left/right" | "her left/right" | Start and end positions | Same gap words |
+|-------|-------------------|--------------------|------------------|-------------------------|----------------|
+| Old   | none              | 0                  | 3                | end only, sides by "the left end" | no ("an arm's length", "sit apart") |
+| New   | 4 of 4, identical | 72                 | 0                | every shot, each start = last end | yes ("an arm's length apart") |
+
+The new run also stopped at the missing map, proposed one, and logged
+the question before writing any card. S4 has not been run end to end,
+so its dailies checks (6, 7) are untested.

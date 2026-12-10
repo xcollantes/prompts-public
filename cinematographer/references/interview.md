@@ -52,13 +52,14 @@ clothing, color treatment, texture and framing.
 
 ## Cast and sets (Step 3)
 
-| #   | Ask                                                               | Options                                                                                                                                         | Changes                               | Src    |
-|-----|-------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|--------|
-| C-1 | Each recurring character                                          | Propose a block: tag, age, build, skin with texture, face, hair, wardrobe (garment, color, material), accessories, marks, how they move or talk | The character block                   | OA     |
-| C-2 | Each location                                                     | Propose a block: place, era, materials, key set dressing, foreground, focal point and background, time of day, weather                          | The location block                    | OA     |
-| C-3 | Each product or prop                                              | Propose a block: shape, size, materials, colors, finish, label text exact in quotes                                                             | The prop block                        | OA, XC |
-| C-4 | Invented worlds                                                   | Propose: technology details, light sources, atmosphere                                                                                          | The location block                    | OA     |
-| C-5 | For each photo: what does it define, and what must stay the same? | open                                                                                                                                            | The card's `Attach:` line and wording | KL     |
+| #   | Ask                                                               | Options                                                                                                                                              | Changes                               | Src        |
+|-----|-------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------|------------|
+| C-1 | Each recurring character                                          | Propose a block: tag, age, build, skin with texture, face, hair, wardrobe (garment, color, material), accessories, marks, how they move or talk      | The character block                   | OA         |
+| C-2 | Each location                                                     | Propose a block: place, era, materials, key set dressing, foreground, focal point and background, time of day, weather                               | The location block                    | OA         |
+| C-3 | Each product or prop                                              | Propose a block: shape, size, materials, colors, finish, label text exact in quotes                                                                  | The prop block                        | OA, XC     |
+| C-4 | Invented worlds                                                   | Propose: technology details, light sources, atmosphere                                                                                               | The location block                    | OA         |
+| C-5 | For each photo: what does it define, and what must stay the same? | open                                                                                                                                                 | The card's `Attach:` line and wording | KL         |
+| C-6 | Each scene's map                                                  | Propose a block: the line the camera stays behind; who and what sits frame left, center or frame right, near or far; the gaps; which way travel runs | The map block; every Blocking line    | HN, PP, SB |
 
 OA's templates behind these rows: portrait (subject, expression and
 pose, outfit, setting, shot type, lighting, style, "natural skin
@@ -87,8 +88,21 @@ product label correctly, so label text always goes in quotes, exactly.
 | S-11 | On-screen text                                                     | None; a few words in the prompt, exact in quotes with placement; added in the edit (for anything long)                                       | Text in the prompt                               | OA, XC        |
 | S-12 | How do the shots join?                                             | Hard cut; match cut (same shape or motion across the cut); continuous action (the movement carries over)                                     | Screen direction, eyelines, light direction      | SB            |
 | S-13 | Generation strategy (only if the model cuts inside one generation) | Shot by shot (most control, fix one shot at a time); scene at a time (one prompt per scene, best continuity inside it, a fix regenerates it) | `Gen` column and card count                      | KL, WAN, OMNI |
+| S-14 | Blocking for this shot                                             | Draft it: start positions, facing and gaps in frame terms; where anyone who moves stops; the start matches the last shot's end               | The Blocking line                                | HN, PP        |
 
 OA on light: "Name the direction, softness, and color of the light."
+
+On placement, HN: "AI video tools have no camera object that persists
+between generations", and "Screen-left, screen-right, up, down: pick the
+actual direction and put it in the prompt." PP: "Use "frame left" and
+"frame right" for positions and travel as seen by the viewer", "Record
+where each person sits and where each person looks", and "Show any
+direction change on screen instead of reversing it between unrelated
+clips." HN names the reference trap: "Reusing a character reference
+image without checking its facing direction." The four-part movement
+rule (mover, target, gap, stop) answers the skill author's report, Dec 9
+2026, of characters walking away from what they should walk toward; no
+published test backs the exact wording yet.
 
 ## Avoid
 
@@ -222,26 +236,31 @@ smooth, decelerating, gentle settle.
   with a cutaway, or with a neutral shot on the line.
 - Screen direction: a subject moving camera-left keeps moving camera-left
   across cuts.
+- Blocking: where each actor stands, faces and moves in the frame, shot
+  by shot. Frame left and frame right are the viewer's; an actor facing
+  the camera has their own left on frame right.
 - Eyeline match: cut from someone looking to what they see, eyelines
   consistent.
 - Match cut: joins two shots by matching motion or shape.
 
 ## Sources
 
-| Key  | Source                                                                                                                                                                                                        |
-|------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| OA   | OpenArt, "50 Best AI Image Prompts for AI Image Generators" (Dec 4 2026): https://openart.ai/blog/best-ai-image-generator-prompts/                                                                            |
-| XC   | Xavier Collantes, "Working With Models: AI Influencer Marketing with Seedance, Kling, Gemini, MiniMax" (Nov 2026), `~/docs/portfolio/articles/ai-influencer-video-models.md`                                  |
-| SB   | StudioBinder guides: shot sizes, camera angles, camera movements, film lighting, portrait lighting, focal length, color temperature, the 180-degree rule, shot-reverse-shot, coverage (studiobinder.com/blog) |
-| ASC  | American Cinematographer, Shot Craft: "Light Quality 101" and "The Talking Head": https://theasc.com/article/shot-craft-light-quality-101/                                                                    |
-| HF   | Higgsfield, "How to Control Camera Movement, Angles, and Lens in AI Video" (Oct 9 2026): https://higgsfield.ai/blog/ai-video-camera-control                                                                   |
-| KW   | Kapwing, "The Complete AI Camera Prompt Guide: 77 Shots and Movements" (Sep 11 2026): https://www.kapwing.com/resources/the-complete-ai-camera-prompt-guide-77-shots-and-movements/                           |
-| SORA | OpenAI, Sora 2 prompting guide (archived): https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide                                                                                         |
-| VEO  | Google Cloud, "Ultimate prompting guide for Veo 3.1": https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1                                                         |
-| OMNI | Google DeepMind, Gemini Omni prompt guide: https://deepmind.google/models/gemini-omni/prompt-guide/                                                                                                           |
-| KL   | Kling 4.0 user guide (Nov 4 2026): https://kling.ai/quickstart/kling-4-model-user-guide                                                                                                                       |
-| LU   | Luma, "Text-to-Video Prompts" (Sep 22 2026): https://lumalabs.ai/news/text-video-prompts                                                                                                                      |
-| WAN  | Alibaba Model Studio, Wan 3.0 prompt guide: https://help.aliyun.com/en/model-studio/wan3-video-generation-prompt-guide                                                                                        |
-| DP   | Standard cinematography practice; no single source                                                                                                                                                            |
+| Key  | Source                                                                                                                                                                                                                                                                    |
+|------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| OA   | OpenArt, "50 Best AI Image Prompts for AI Image Generators" (Dec 4 2026): https://openart.ai/blog/best-ai-image-generator-prompts/                                                                                                                                        |
+| XC   | Xavier Collantes, "Working With Models: AI Influencer Marketing with Seedance, Kling, Gemini, MiniMax" (Nov 2026), `~/docs/portfolio/articles/ai-influencer-video-models.md`                                                                                              |
+| SB   | StudioBinder guides: shot sizes, camera angles, camera movements, film lighting, portrait lighting, focal length, color temperature, the 180-degree rule, shot-reverse-shot, coverage (studiobinder.com/blog)                                                             |
+| ASC  | American Cinematographer, Shot Craft: "Light Quality 101" and "The Talking Head": https://theasc.com/article/shot-craft-light-quality-101/                                                                                                                                |
+| HF   | Higgsfield, "How to Control Camera Movement, Angles, and Lens in AI Video" (Oct 9 2026): https://higgsfield.ai/blog/ai-video-camera-control                                                                                                                               |
+| KW   | Kapwing, "The Complete AI Camera Prompt Guide: 77 Shots and Movements" (Sep 11 2026): https://www.kapwing.com/resources/the-complete-ai-camera-prompt-guide-77-shots-and-movements/                                                                                       |
+| SORA | OpenAI, Sora 2 prompting guide (archived): https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide                                                                                                                                                     |
+| VEO  | Google Cloud, "Ultimate prompting guide for Veo 3.1": https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1                                                                                                                     |
+| OMNI | Google DeepMind, Gemini Omni prompt guide: https://deepmind.google/models/gemini-omni/prompt-guide/                                                                                                                                                                       |
+| KL   | Kling 4.0 user guide (Nov 4 2026): https://kling.ai/quickstart/kling-4-model-user-guide                                                                                                                                                                                   |
+| LU   | Luma, "Text-to-Video Prompts" (Sep 22 2026): https://lumalabs.ai/news/text-video-prompts                                                                                                                                                                                  |
+| WAN  | Alibaba Model Studio, Wan 3.0 prompt guide: https://help.aliyun.com/en/model-studio/wan3-video-generation-prompt-guide                                                                                                                                                    |
+| HN   | Frank Houbre, "AI Video Generation Forgets Where the Camera Was. Here's the Screen-Direction Workflow That Fixes It", HackerNoon (Aug 26 2026): https://hackernoon.com/ai-video-generation-forgets-where-the-camera-was-heres-the-screen-direction-workflow-that-fixes-it |
+| PP   | Pippit, "How to Keep Screen Direction Consistent Between AI Video Shots" (Sep 14 2026): https://www.pippit.ai/blog/keep-screen-direction-consistent-ai-video                                                                                                              |
+| DP   | Standard cinematography practice; no single source                                                                                                                                                                                                                        |
 
 Vendor-specific notes and their sources are in `models.md`.

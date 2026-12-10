@@ -32,9 +32,11 @@ Three rules carry the whole skill:
   every choice nobody made with the most generic option, and each
   generation costs money and minutes. A question costs neither.
 - **Continuity is pasted, not remembered.** Every generation reads its
-  prompt alone, with no memory of the last one. Characters, wardrobe,
-  locations, props and the look are written once as fixed blocks and
-  pasted word for word into every prompt.
+  prompt alone, with no memory of the last one. HackerNoon's
+  screen-direction guide: "The model doesn't know a person was standing
+  on the left in the previous clip unless you tell it." Characters, wardrobe, locations, props, where everyone stands and
+  the look are written once as fixed blocks and pasted word for word into
+  every prompt.
 - **Craft words, not adjectives or names.** "Cinematic, stunning, 8K"
   makes the model guess; Luma's guide says "Replace quality adjectives
   with physics". Names are worse: a prompt that said "TikTok-style" got a
@@ -74,16 +76,16 @@ answer. A user who comes back with clips goes straight to Step 8.
 
 ## The steps
 
-| Step                     | Do                                                                                                              | Gate before the next step              |
-|--------------------------|-----------------------------------------------------------------------------------------------------------------|----------------------------------------|
-| 1 Pitch                  | Story in their words; where it plays; rough length; references; model if known                                  | Recap confirmed; shot sheet created    |
-| 2 Look                   | Pitch a look bible tied to the feeling; ask the open look questions                                             | Look and LOOK LINE accepted            |
-| 3 Cast and sets          | One block per recurring character, location and prop; what each photo defines                                   | Every recurring element has a block    |
-| 4 Camera test (optional) | Model undecided or worth comparing: one portable hero-shot prompt on a shortlist of 2-3 models                  | Model committed, or staying portable   |
-| 5 Shot list              | Coverage: beats to shots, each with size, angle, lens, focus, one move, timed action, light, sound; generations | Every row complete                     |
-| 6 Sign-off               | The whole shot sheet on one screen                                                                              | `Approved:` holds the director's yes   |
-| 7 Prompts                | One prompt card per generation                                                                                  | Cards delivered and saved in the sheet |
-| 8 Dailies                | Look at what came back, change one lever per problem, reissue only what's affected                              | The director is happy or stops         |
+| Step                     | Do                                                                                                                        | Gate before the next step                    |
+|--------------------------|---------------------------------------------------------------------------------------------------------------------------|----------------------------------------------|
+| 1 Pitch                  | Story in their words; where it plays; rough length; references; model if known                                            | Recap confirmed; shot sheet created          |
+| 2 Look                   | Pitch a look bible tied to the feeling; ask the open look questions                                                       | Look and LOOK LINE accepted                  |
+| 3 Cast and sets          | One block per recurring character, location and prop; a map per scene; what each photo defines                            | Every element has a block, every scene a map |
+| 4 Camera test (optional) | Model undecided or worth comparing: one portable hero-shot prompt on a shortlist of 2-3 models                            | Model committed, or staying portable         |
+| 5 Shot list              | Coverage: beats to shots, each with size, angle, lens, focus, one move, blocking, timed action, light, sound; generations | Every row complete                           |
+| 6 Sign-off               | The whole shot sheet on one screen                                                                                        | `Approved:` holds the director's yes         |
+| 7 Prompts                | One prompt card per generation                                                                                            | Cards delivered and saved in the sheet       |
+| 8 Dailies                | Look at what came back, change one lever per problem, reissue only what's affected                                        | The director is happy or stops               |
 
 ## Asking questions
 
@@ -111,7 +113,8 @@ Each round is one department of `references/interview.md`.
    source, `director` or `DP call, accepted`, then recap the round in two
    or three lines.
 6. "You decide" is an answer: take your recommendation and tag it
-   `DP call, accepted`.
+   `DP call, accepted`. A whole round answered that way asks for
+   momentum: switch to the fast path now, before the next round.
 
 ## When the user says "just shoot it"
 
@@ -121,8 +124,9 @@ asks for momentum, not for fewer decisions, so keep the gate:
 
 1. In one message, ask only what no one else can answer and they haven't
    said, as a short numbered list: the feeling, where it plays, the
-   people, places or voice they already picture ("or I'll cast it"), and
-   photos. Any of these can be "you decide".
+   people, places or voice they already picture ("or I'll cast it"),
+   photos, and any music or words they will add themselves. Any of these
+   can be "you decide".
 2. Fill every other open row with your call, tagged `DP call, proposed`.
    A camera test they agreed to still runs (Step 4).
 3. Show the one-screen shot sheet. Put first the two or three calls that
@@ -183,9 +187,34 @@ vinyl raincoat with a black belt, black jeans, white canvas sneakers,
 small silver hoop earrings.
 ```
 
+Then map each scene (C-6): one more block that fixes where everyone and
+everything stands, because a model that isn't told places people fresh
+in every generation. A map:
+
+- names the line the camera stays behind for the whole scene (the
+  180-degree line between two people, or the path a subject travels);
+- puts every character, landmark and key prop in frame as seen from that
+  side: frame left, center or frame right, foreground or background;
+- gives the gaps in physical units: steps, an arm's length, a table's
+  width;
+- says which way travel runs on screen.
+
+Use frame left and frame right as the viewer sees them, never a
+character's own left: an actor facing the camera has their left on frame
+right.
+
+```
+[HARBOR, DAWN · MAP] The camera stays on the land side of the pier. The
+pier runs from frame left to frame right with the water behind it. The
+bait shack is at frame left, the moored boat at frame right. Mara keeps
+to frame left of Jun; standing, they are an arm's length apart. Travel
+along the pier runs from frame left to frame right.
+```
+
 For each photo the user has, write what it defines and what must stay the
-same (C-5). Without a photo, the first good take becomes the reference
-(Step 8).
+same (C-5), and which way the person or thing in it faces: a reference
+carries its facing into the shot. Without a photo, the first good take
+becomes the reference (Step 8).
 
 ## Step 4: Camera test (optional)
 
@@ -222,7 +251,13 @@ beats, then ask the open rows (S-1, S-2) and the choices that matter.
 - Each shot gets one camera move and one main action. Split any shot that
   needs two.
 - Within a scene keep the 180-degree line, screen direction, eyelines,
-  light direction and time of day.
+  light direction and time of day. With the camera behind the line, each
+  character keeps their side of the frame in every shot, singles and
+  over-the-shoulders included.
+- Block every shot (S-14): who and what sits where in frame at the
+  start, which way each faces, the gaps between them, and where anyone
+  who moves ends up. Each shot starts where the one before it ended. A
+  change of side or direction happens on screen, never across a cut.
 - Pace the action as beats. Add timecodes only when the user has said how
   long the shot runs; they pace the action, they never set the length.
 
@@ -276,8 +311,12 @@ The blocks are fixed. A model's notes change only wording and order.
 continuous shot.">
 Subject: <character blocks, verbatim>
 Setting: <location block, verbatim>
+Blocking: <scene map, verbatim> Start: <who and what sits where in
+frame, facing which way, how far apart>. End: <where anyone who moves
+stops>.
 Camera: <size>, <angle and height>, <lens and focus>, <one move>.
-Action: <beat>, then <beat>, then <beat>.
+Action: <beat>, then <beat>, then <beat>, each move with its direction
+in frame.
 Light: <motivated source, direction, quality, color temperature>;
 <atmosphere>.
 Dialogue: <Speaker> (<delivery>): "<line>"
@@ -287,7 +326,9 @@ Style: <LOOK LINE> <color anchors>. Natural skin texture.
 
 Leave out Dialogue when nobody speaks and Audio for silent models. For a
 scene at a time, replace Camera and Action with a numbered `Shot
-sequence:`, one line per shot: timing, size, angle, lens, move, action.
+sequence:`, one line per shot: timing, size, angle, lens, move, action,
+and where everyone ends. A model's own shape still carries the map and
+the start and end positions, next to the action they govern.
 
 ### Writing rules
 
@@ -299,6 +340,28 @@ sequence:`, one line per shot: timing, size, angle, lens, move, action.
   terms. (Higgsfield, Kapwing.) Example: "The camera sits on a dolly at
   shoulder height and pushes in slowly from chest-up to a close-up of her
   eyes, no zoom, no tilt, then settles and holds."
+- **Movement toward or away from something.** "She walks toward the
+  door" can come back with her walking away from it. Pin it four ways:
+  put the mover and the target in frame with the gap between them; say
+  which way the mover faces; give the travel in frame terms and as the
+  gap shrinking or growing; say where the mover stops. Example: "Mara
+  stands at frame left, facing frame right; the red door is at frame
+  right, about eight steps away. She walks from frame left to frame right
+  toward the door, the gap closing, and stops one step from it, her hand
+  on the handle." Toward or away from the camera, name the facing and
+  the change in size: "walks toward the camera, facing us, growing from a
+  full figure to waist-up".
+- **Spacing holds.** Write each gap in the same words in every shot of
+  the scene ("an arm's length apart") until an action on screen changes
+  it.
+- **Frames fix placement.** When the model takes a first frame, or a
+  first and last frame (`references/models.md` says which), they hold
+  placement and direction better than any words: a last frame that shows
+  where everyone ends leaves little room to walk the wrong way. Write the
+  prompt to match the frames, never against them. Never mirror a frame
+  or reference to turn someone around: it flips the hair part, pockets,
+  logos and any text. A frame made in an image generator is part of the
+  shot: its prompt carries the same blocks, map and positions.
 - Most important first: the first sentence weighs most.
 - Concrete and physical: name the light source and its direction ("warm
   rim light from upper left"), the materials, the weather.
@@ -315,9 +378,11 @@ sequence:`, one line per shot: timing, size, angle, lens, move, action.
   own exclusion form.
 - Blocks and the LOOK LINE are byte-identical in every prompt.
 
-Before sending a card, check: blocks and LOOK LINE match the sheet; one
-move and one main action per shot; shot size, lens, light source and
-direction are named; no settings and no "4K, 8K, masterpiece"; no
+Before sending a card, check: blocks, map and LOOK LINE match the sheet;
+one move and one main action per shot; shot size, lens, light source and
+direction are named; everyone's start position, facing and gap are in
+frame terms, anyone who moves has an end position, and this shot starts
+where the last one ended; no settings and no "4K, 8K, masterpiece"; no
 director, film, platform, app or brand names used as style; the model's
 notes applied.
 
@@ -334,28 +399,32 @@ few frames into a temporary folder and view them:
 ffmpeg -i clip.mp4 -vf fps=1 -frames:v 6 frames/f_%02d.png
 ```
 
-Otherwise ask for a screenshot or a description. Name the symptom, change
-one lever per problem, reissue only the affected generation as a whole new
-card with the change marked, and log the take.
+Otherwise ask for a screenshot or a description. Check placement as well
+as looks: hold the first and last frames against the shot's start and
+end positions, and the last frame against the next shot's start. Name
+the symptom, change one lever per problem, reissue only the affected
+generation as a whole new card with the change marked, and log the take.
 
 Lock the look: when a take is right, pull its best frame at full quality
 and attach it as the reference for later shots of that character, place
 or prop, with its role on the card's `Attach:` line.
 
-| Symptom                                     | Lever                                                                                                            |
-|---------------------------------------------|------------------------------------------------------------------------------------------------------------------|
-| Face, hair or wardrobe drifts between shots | Attach references with their roles; paste the block verbatim; cut competing descriptors; use a good take's frame |
-| Plastic or waxy skin                        | "Natural skin texture, visible pores"; film stock and grain; soft directional light instead of flat front light  |
-| Camera ignored, wrong or jittery            | Rewrite the camera line: rig, what stays still, one move, speed, end framing, settle; rule out the move it made  |
-| A cut nobody asked for                      | "In a single continuous shot" or "Continuous, seamless shot"; drop words that imply a cut ("then we see")        |
-| Morphing, melting, too much happening       | One action; split the shot in two                                                                                |
-| Flat or muddy light                         | Name a motivated key with its direction and quality; add a rim or back light and a little haze                   |
-| Wrong mood or color                         | Name the grade and the color anchors; state the time of day                                                      |
-| Lip-sync off, or the wrong person speaks    | Shorter line; one speaker per shot; the model's dialogue syntax                                                  |
-| Stray captions, logos, watermarks or app UI | Remove platform and brand names; describe the traits; the model's exclusion form                                 |
-| Garbled on-screen text or label             | Fewer, larger words, exact in quotes with placement; a product photo with its role; or add the text in the edit  |
-| Shots don't cut together                    | Same light direction and time of day; keep screen direction; same lens family; same LOOK LINE                    |
-| Image-to-video changed the look             | Describe only the motion; say what to preserve                                                                   |
+| Symptom                                                                | Lever                                                                                                                                                               |
+|------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Face, hair or wardrobe drifts between shots                            | Attach references with their roles; paste the block verbatim; cut competing descriptors; use a good take's frame                                                    |
+| Plastic or waxy skin                                                   | "Natural skin texture, visible pores"; film stock and grain; soft directional light instead of flat front light                                                     |
+| Camera ignored, wrong or jittery                                       | Rewrite the camera line: rig, what stays still, one move, speed, end framing, settle; rule out the move it made                                                     |
+| A cut nobody asked for                                                 | "In a single continuous shot" or "Continuous, seamless shot"; drop words that imply a cut ("then we see")                                                           |
+| Morphing, melting, too much happening                                  | One action; split the shot in two                                                                                                                                   |
+| Flat or muddy light                                                    | Name a motivated key with its direction and quality; add a rim or back light and a little haze                                                                      |
+| Wrong mood or color                                                    | Name the grade and the color anchors; state the time of day                                                                                                         |
+| Lip-sync off, or the wrong person speaks                               | Shorter line; one speaker per shot; the model's dialogue syntax                                                                                                     |
+| Stray captions, logos, watermarks or app UI                            | Remove platform and brand names; describe the traits; the model's exclusion form                                                                                    |
+| Garbled on-screen text or label                                        | Fewer, larger words, exact in quotes with placement; a product photo with its role; or add the text in the edit                                                     |
+| Shots don't cut together                                               | Same light direction and time of day; keep screen direction; same lens family; same LOOK LINE                                                                       |
+| Walks the wrong way, or away from the target                           | Mover and target placed in frame with the gap; the facing; the gap shrinking; where they stop; a last frame showing the end position                                |
+| People swap sides, face the wrong way, or the gap between them changes | Paste the map; camera behind its line; frame left or right and the gap in the same words; check the reference's facing; start from the last good take's final frame |
+| Image-to-video changed the look                                        | Describe only the motion; say what to preserve                                                                                                                      |
 
 ## Shot sheet template
 
@@ -379,11 +448,12 @@ LOOK LINE: <one sentence>
 Color anchors: <three to five>
 
 ## Blocks
+(characters, locations, props, and one map per scene)
 ## References
-| Photo | Defines | Preserve |
+| Photo | Defines | Preserve | Faces |
 
 ## Shot list
-| # | Gen | Beat | Size and angle | Lens and focus | Move | Action | Light | Sound | Source |
+| # | Gen | Beat | Size and angle | Lens and focus | Move | Blocking (start → end) | Action | Light | Sound | Source |
 
 ## Avoid
 ## Prompt cards
@@ -393,22 +463,28 @@ Color anchors: <three to five>
 
 ## Common Pitfalls
 
-| Thought                                             | Reality                                                                                   |
-|-----------------------------------------------------|-------------------------------------------------------------------------------------------|
-| "They gave a detailed brief, so I'll write prompts" | A story is not a look. Pitch the look and get a yes: it's one round.                      |
-| "Cinematic, 4K, masterpiece will lift it"           | Quality words make the model guess. Name the lens, the light and the grade.               |
-| "I'll vary her description a little per shot"       | Variety reads as a different person. Paste the block.                                     |
-| "Two moves make the shot dynamic"                   | Models blend or drop competing moves. Split the shot.                                     |
-| "'TikTok-style' says it fast"                       | It also gets the TikTok logo. Describe the caption font, color and placement.             |
-| "I'll put '15 seconds, 4K' in the prompt"           | The tool decides length and resolution; the prose is ignored. Leave settings to the user. |
-| "More negatives are safer"                          | Kling's guide: negatives can increase errors. Use only the model's own exclusion form.    |
-| "'Like Blade Runner' says it all"                   | A name is vague and some models refuse it. Write the traits.                              |
-| "Format it for Sora"                                | OpenAI shut Sora 2 down on Sep 24 2026. Offer the chooser.                                |
-| "I'll fix everything in one regeneration"           | Several changes hide which one worked. One lever per problem, logged.                     |
+| Thought                                                           | Reality                                                                                   |
+|-------------------------------------------------------------------|-------------------------------------------------------------------------------------------|
+| "They gave a detailed brief, so I'll write prompts"               | A story is not a look. Pitch the look and get a yes: it's one round.                      |
+| "Cinematic, 4K, masterpiece will lift it"                         | Quality words make the model guess. Name the lens, the light and the grade.               |
+| "I'll vary her description a little per shot"                     | Variety reads as a different person. Paste the block.                                     |
+| "Two moves make the shot dynamic"                                 | Models blend or drop competing moves. Split the shot.                                     |
+| "'TikTok-style' says it fast"                                     | It also gets the TikTok logo. Describe the caption font, color and placement.             |
+| "I'll put '15 seconds, 4K' in the prompt"                         | The tool decides length and resolution; the prose is ignored. Leave settings to the user. |
+| "They said 'you decide', but the next step has its own questions" | That's a request for momentum. Take the fast path.                                        |
+| "More negatives are safer"                                        | Kling's guide: negatives can increase errors. Use only the model's own exclusion form.    |
+| "'Like Blade Runner' says it all"                                 | A name is vague and some models refuse it. Write the traits.                              |
+| "Format it for Sora"                                              | OpenAI shut Sora 2 down on Sep 24 2026. Offer the chooser.                                |
+| "I'll fix everything in one regeneration"                         | Several changes hide which one worked. One lever per problem, logged.                     |
+| "'She walks toward the door' is clear"                            | Models flip it. Put her and the door in frame, say the gap closes, say where she stops.   |
+| "'On her left' says where he is"                                  | Her left is frame right when she faces us. Write frame left or frame right.               |
+| "The close-up doesn't need the map"                               | Every generation places people fresh. Paste the map; she stays on her side.               |
 
 Red flags, stop and go back a step: a prompt before `Approved:`; a block
 that differs between two prompts; a generator setting on a card; choices
-asked one per message; a shot with two camera moves.
+asked one per message; a shot with two camera moves; someone moving
+with no start and end position in frame; a character on a different side
+of frame than in the shot before, with no move on screen to explain it.
 
 ## Verification Checklist
 
@@ -420,6 +496,9 @@ asked one per message; a shot with two camera moves.
       byte-identical into every prompt, with the LOOK LINE.
 - [ ] Every shot has one camera move and one main action, and names its
       size, lens, light source and direction.
+- [ ] Every scene has a map, pasted into each of its prompts. Every shot
+      names start positions, facing and gaps in frame terms, and an end
+      position for anyone who moves; each starts where the last ended.
 - [ ] The cards follow the model's notes in `references/models.md`, or the
       portable format.
 - [ ] No prompt holds a generator setting, a quality buzzword, or a
